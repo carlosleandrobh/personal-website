@@ -24,6 +24,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   { term: 'CBAP', expansion: 'Certified Business Analysis Professional', meaning: 'An advanced business analysis certification awarded by the IIBA.' },
   { term: 'Cloudflare', meaning: 'A company whose network sits in front of this site. It speeds pages up and blocks abusive traffic.' },
   { term: 'CRM', expansion: 'customer relationship management', meaning: 'Software that keeps track of customers, sales and every conversation with them.' },
+  { term: 'Data pipeline', meaning: 'A set of automatic steps that collects data from different systems, cleans it up and loads it into one place, ready for reports.' },
   { term: 'DAX', expansion: 'Data Analysis Expressions', meaning: 'The formula language used in Power BI to calculate figures from data.' },
   { term: 'DHCP', expansion: 'Dynamic Host Configuration Protocol', meaning: 'The service on a network that gives each device its address when it connects.' },
   { term: 'DNS', expansion: 'Domain Name System', meaning: 'The internet\'s phone book. It turns a name like carlos.nz into the address of a computer.' },
@@ -36,7 +37,10 @@ export const GLOSSARY: GlossaryTerm[] = [
   { term: 'IIBA', expansion: 'International Institute of Business Analysis', meaning: 'The professional body for business analysts. It publishes the BABOK and awards the CBAP.' },
   { term: 'IPP', expansion: 'information privacy principle', meaning: 'One of the 13 rules in New Zealand\'s Privacy Act about how personal information is collected, kept and used.' },
   { term: 'NVDA', expansion: 'NonVisual Desktop Access', meaning: 'A free screen reader for Windows.' },
+  { term: 'Oracle VirtualBox', meaning: 'Free software that runs a virtual computer inside an ordinary one, handy for trying things out safely.' },
+  { term: 'People analytics', meaning: 'Using data about an organisation\'s staff, such as hiring, turnover and absence, to make better decisions about people.' },
   { term: 'PL/SQL', expansion: 'Procedural Language for SQL', meaning: 'Oracle\'s version of SQL. It adds steps, conditions and loops, so a database can run small programs.' },
+  { term: 'Power Automate', meaning: 'Microsoft\'s tool for automating routine tasks between apps, such as copying data or asking someone for an approval.' },
   { term: 'Power BI', meaning: 'Microsoft\'s tool for turning data into charts, reports and dashboards.' },
   { term: 'Proxmox VE', expansion: 'Proxmox Virtual Environment', meaning: 'Free software that lets one physical computer run many virtual computers, and lets several computers work together.' },
   { term: 'QMS', expansion: 'quality management system', meaning: 'The procedures and records an organisation uses to show that its work meets a standard.' },
@@ -51,6 +55,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   { term: 'Traefik', meaning: 'Software that receives requests from the internet and passes each one to the right service in a homelab.' },
   { term: 'Turnstile', meaning: 'Cloudflare\'s spam check on the contact form. It decides whether a visitor is a person without asking them to solve a puzzle.' },
   { term: 'UX', expansion: 'user experience', meaning: 'How easy, clear and pleasant something is to use, from the first click to getting the job done.' },
+  { term: 'VBA', expansion: 'Visual Basic for Applications', meaning: 'The programming language built into Microsoft Office. It automates repetitive work in Excel, such as building a report at the press of a button.' },
+  { term: 'VMware', meaning: 'Software that lets one physical computer run many virtual computers. It is widely used in company data centres.' },
   { term: 'WCAG', expansion: 'Web Content Accessibility Guidelines', meaning: 'The international rules for making websites usable by people with disabilities. This site aims for version 2.2, level AA.' },
 ];
 
