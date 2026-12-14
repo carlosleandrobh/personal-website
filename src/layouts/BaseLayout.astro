@@ -28,7 +28,7 @@ const { title, description, ogImage = '/og/default.png', type = 'website', publi
 const profile = await getProfile();
 const canonical = new URL(Astro.url.pathname, SITE.url).toString();
 const ogUrl = new URL(ogImage, SITE.url).toString();
-const fullTitle = title === SITE.name ? `${profile.display_name} — ${profile.role_line} · Auckland, NZ` : `${title} · ${SITE.name}`;
+const fullTitle = title === SITE.name ? `${profile.display_name} · ${profile.role_line} · Auckland, NZ` : `${title} · ${SITE.name}`;
 
 // Minimal structured data: enough for search engines, nothing personal beyond the public profile.
 const personLd = {
