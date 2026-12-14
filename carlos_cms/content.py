@@ -138,6 +138,7 @@ HEADER = """\
 # Rows you delete are kept unless you push with --prune (or set is_visible: false to hide a row).
 # Icons: Material Symbols names, e.g. material-symbols:dns-outline.
 # Dates: YYYY-MM-DD; end_date: null means current.
+# A course with in_progress: true may have an end_date: the site shows "Dec 2027 (expected)".
 # company_lang / institution_lang: language of a name that is not English (pt-BR), else null.
 # github_repos: only is_visible / featured can be changed (the rest comes from GitHub).
 """

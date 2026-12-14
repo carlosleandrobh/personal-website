@@ -1,7 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import SectionHeading from './SectionHeading.astro';
-import { dateRange, duration, monthYear } from '../lib/format';
+import { dateRange, duration, studyPeriod } from '../lib/format';
 import type { Education, Experience, Profile } from '../lib/types';
 
 interface Props { profile: Profile; experiences: Experience[]; education: Education[] }
@@ -84,7 +84,7 @@ const { profile, experiences, education } = Astro.props;
               <li>
                 <p class="font-display font-semibold text-fg">{e.degree}{e.in_progress && <span class="pill ml-2 bg-cta/15 align-middle text-[#92400e] dark:text-cta"><span class="sr-only">. </span>In progress</span>}</p>
                 <p class="text-sm text-muted"><span lang={e.institution_lang ?? undefined}>{e.institution}</span>{e.location && ` · ${e.location}`}</p>
-                <p class="mt-1 font-mono text-sm text-subtle">{monthYear(e.start_date)} – {e.in_progress ? 'Present' : monthYear(e.end_date)}</p>
+                <p class="mt-1 font-mono text-sm text-subtle">{studyPeriod(e.start_date, e.end_date, e.in_progress)}</p>
               </li>
             ))}
           </ul>

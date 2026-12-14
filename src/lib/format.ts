@@ -6,6 +6,12 @@ export const monthYear = (iso: string | null | undefined) =>
 export const fullDate = (iso: string | null | undefined) =>
   iso ? new Intl.DateTimeFormat(nz, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Pacific/Auckland' }).format(new Date(iso)) : '';
 
+/** A course's dates. While it is in progress, an end date is the expected one; without one it reads "Present". */
+export function studyPeriod(start: string | null, end: string | null, inProgress: boolean) {
+  if (!inProgress) return `${monthYear(start)} – ${monthYear(end)}`;
+  return end ? `${monthYear(start)} – ${monthYear(end)} (expected)` : `${monthYear(start)} – Present`;
+}
+
 export function dateRange(start: string | null, end: string | null, ongoingLabel = 'Present') {
   return `${monthYear(start)} – ${end ? monthYear(end) : ongoingLabel}`;
 }

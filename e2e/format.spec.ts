@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { count, duration } from '../src/lib/format';
+import { count, duration, studyPeriod } from '../src/lib/format';
 
 // Durations are written in whole words, because screen readers read "8 yrs 9 mo" as letters or as "moe".
 
@@ -16,4 +16,10 @@ test('counts use the singular for one', () => {
   expect(count(0, 'experiment')).toBe('0 experiments');
   expect(count(1, 'experiment')).toBe('1 experiment');
   expect(count(4, 'experiment')).toBe('4 experiments');
+});
+
+test('a course in progress shows its expected end date, or "Present" when it has none', () => {
+  expect(studyPeriod('2026-04-01', '2027-12-01', true)).toBe('Apr 2026 – Dec 2027 (expected)');
+  expect(studyPeriod('2026-04-01', null, true)).toBe('Apr 2026 – Present');
+  expect(studyPeriod('2011-02-01', '2014-07-31', false)).toBe('Feb 2011 – Jul 2014');
 });
