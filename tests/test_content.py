@@ -45,6 +45,15 @@ def test_unknown_id_is_an_error():
     assert diff_table(CURRENT, [{'id': 99, 'title': 'X'}], TABLES['spectrum_areas'])['errors']
 
 
+def test_a_new_row_has_no_id_or_an_empty_one_as_the_file_header_says():
+    text = 'experiences:\n- role: A\n- id:\n  role: B\n- id: null\n  role: C\n'
+    plan = diff_table([], content.load_yaml(text)['experiences'], TABLES['experiences'])
+    assert [row['role'] for row in plan['inserts']] == ['A', 'B', 'C']
+    assert plan['errors'] == []
+    quoted = content.load_yaml("experiences:\n- id: ''\n  role: D\n")['experiences']
+    assert diff_table([], quoted, TABLES['experiences'])['errors']
+
+
 def test_true_is_not_equal_to_one():
     plan = diff_table([{'id': 1, 'position': 1}], [{'id': 1, 'position': True}], ['position'])
     assert plan['updates'] == [{'id': 1, 'changed': {'position': True}}]

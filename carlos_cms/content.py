@@ -129,8 +129,13 @@ def lang_errors(table: str, rows: list[dict[str, Any]] | None) -> list[str]:
 HEADER = """\
 # carlos.nz — editable site content (everything except posts). New Zealand English.
 # Edit, then: uv run cms content push --dry-run   (preview)   ->   uv run cms content push
-# Keep each `id`. To add a row, copy one and delete its `id` line. Rows you delete are kept
-# unless you push with --prune (or set is_visible: false to hide a row).
+# Keep each `id` as it is and never renumber: the id says which database row a block updates.
+# To add a row, copy one and delete its `id` line (an empty `id:` also works; never `id: ''`).
+# The database gives the new row its id. The dry run should list it as `add "…"`, with no
+# unexpected updates to other rows.
+# Order on the site: experiences and education by date (current first, then newest start);
+# lists with a `position` follow it. Neither the id nor the order of rows in this file matters.
+# Rows you delete are kept unless you push with --prune (or set is_visible: false to hide a row).
 # Icons: Material Symbols names, e.g. material-symbols:dns-outline.
 # Dates: YYYY-MM-DD; end_date: null means current.
 # company_lang / institution_lang: language of a name that is not English (pt-BR), else null.

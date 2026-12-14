@@ -67,6 +67,7 @@ Drafts are never published by a production build, at either stage.
 | I want to… | Command |
 |---|---|
 | Edit all site text except posts | `uv run cms content pull`, edit `drafts/site-content.yaml`, `uv run cms content push --dry-run` to preview, then `content push` |
+| Add an experience (or any other row) | In `drafts/site-content.yaml`, copy an existing row and delete its `id` line; the database gives the new row its id. Never renumber the other rows: the `id` says which row a block updates. The site lists experiences and education by date (current first), so the place in the file doesn't matter. `content push --dry-run` should show `add "…"` and nothing unexpected, then `content push` |
 | Write a post | `uv run cms post new "Post title" --category Homelab` → edit `drafts/post-title.md` |
 | Save it as a draft | `uv run cms post push drafts/post-title.md` |
 | Publish it (and share on LinkedIn) | `uv run cms post push drafts/post-title.md --publish` |
